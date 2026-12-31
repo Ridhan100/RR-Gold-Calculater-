@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#5a0018">
+<meta name="description" content="Shree Radha Ratnam Jewellers Gold Calculator">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Shree Radha Ratnam Jewellers</title>
+<style>
+:root{--maroon:#5a0018;--maroon2:#75152e;--gold:#d7a83e;--ink:#25252a;--muted:#806a70;--bg:#f7f7f8;--line:#e8e1e3}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans Devanagari",Arial,sans-serif}
+header{background:var(--maroon);color:#fff;padding:17px 18px 20px;text-align:center;box-shadow:0 3px 12px #36000f30}
+.brand{font-weight:850;font-size:19px;letter-spacing:.2px}.sub{font-size:11px;color:#f0cf8a;margin-top:3px;letter-spacing:1.2px}
+main{max-width:850px;margin:auto;padding:14px 14px 100px}
+.modes{display:flex;gap:8px;overflow:auto;padding:4px 0 14px}
+.mode{border:1px solid #d8c7cb;border-radius:28px;background:#fff;padding:10px 18px;font-weight:750;color:var(--maroon);white-space:nowrap}
+.mode.active{background:var(--maroon);color:white;border-color:var(--maroon)}
+.toprow{display:flex;gap:10px;align-items:center;margin-bottom:12px}.new{border:1px solid var(--gold);color:#9c711b;background:#fff;border-radius:24px;padding:9px 17px;font-weight:750}
+.final{background:linear-gradient(120deg,#560018,#79233a);border:1px solid var(--gold);border-radius:23px;padding:20px 22px;color:#fff;box-shadow:0 7px 18px #56001820;margin-bottom:16px}
+.final small{color:#f0cb76;font-weight:800}.final .amt{font-size:clamp(42px,10vw,62px);font-weight:900;line-height:1.2;margin-top:7px;letter-spacing:-1px}
+.pill{float:right;background:#ffffff25;padding:5px 12px;border-radius:18px;font-size:12px;font-weight:800}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.panel{background:#fff;border-radius:18px;padding:16px;border:1px solid #f0ecee;box-shadow:0 4px 14px #28101a0a;min-width:0}
+.panel.rate{border-left:6px solid #15803d}.panel.purity{border-left:6px solid #0873bd}.panel.weight{border-left:6px solid #ef6b17}.panel.making{border-left:6px solid #7b1fa2}
+.panel label{display:block;font-weight:850;margin-bottom:12px;font-size:15px}
+input,select{width:100%;border:1px solid #d9d3d6;border-radius:13px;padding:14px 12px;font-size:20px;font-weight:800;color:#242126;background:#fafafa;outline:none;min-width:0}
+input:focus,select:focus{border-color:#9c6474;box-shadow:0 0 0 3px #5a001812}
+.hint{font-size:11px;color:#85777b;margin-top:7px}
+.rateflex{display:flex;gap:8px;align-items:center}.rateflex input{flex:1}
+.refresh{border:1px solid #c9ddcf;background:#eff8f1;color:#16803d;border-radius:50%;width:46px;height:46px;font-size:22px}
+.source{margin-top:9px}
+.breakgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:15px}
+.metric{background:#fff;border:1px solid #e5dfe1;border-radius:16px;padding:13px 15px}.metric small{display:block;color:#8b6871;font-weight:800}.metric strong{display:block;color:var(--maroon);font-size:22px;margin-top:3px}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.toggle,.breakbtn{background:#fff;border:1px solid var(--line);border-radius:14px;padding:13px;font-weight:800;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.toggle input{width:22px;height:22px;accent-color:var(--maroon)}
+.details{display:none;background:#fff;border:1px solid var(--line);border-radius:15px;padding:14px;margin-top:10px}.details.show{display:block}
+.detailrow{display:flex;justify-content:space-between;gap:15px;padding:7px 0;border-bottom:1px dashed #eee}.detailrow:last-child{border:0;font-weight:900;color:var(--maroon)}
+.actions{display:flex;gap:10px;margin-top:18px}.reset,.print{flex:1;padding:15px;border-radius:15px;background:#fff;border:1px solid #bcaab0;color:var(--maroon);font-weight:850;font-size:16px}.print{background:var(--maroon);color:#fff;border-color:var(--maroon)}
+footer{position:fixed;bottom:0;left:0;right:0;background:var(--maroon);color:#e6cdd3;display:flex;justify-content:space-around;padding:11px 8px calc(10px + env(safe-area-inset-bottom));font-size:12px}
+footer span{opacity:.8;text-align:center}footer b{display:block;font-size:18px}
+.note{font-size:11px;color:#8a777d;text-align:center;margin:14px 0}
+@media(max-width:520px){main{padding:12px 12px 105px}.grid{gap:9px}.panel{padding:13px}.panel label{font-size:14px}input,select{font-size:18px;padding:13px 10px}.breakgrid{gap:8px}.metric{padding:11px}.metric strong{font-size:20px}.controls{gap:8px}.final{padding:18px}.brand{font-size:17px}}
+@media(max-width:360px){.grid{grid-template-columns:1fr}.modes{gap:6px}.mode{padding:9px 13px}}
+@media print{
+  header,.modes,.toprow,.actions,footer,.controls,.profile-edit,.note{display:none!important}
+  body{background:white;color:#111}.print-head{display:block!important;text-align:center;border-bottom:2px solid #5a0018;padding:0 0 12px;margin-bottom:14px}
+  .print-head h2{margin:0;color:#5a0018;font-size:22px}.print-head p{margin:3px 0;font-size:12px}
+  main{padding:0;max-width:none}.final,.panel,.metric{box-shadow:none;break-inside:avoid}
+  .print-summary{display:block!important;margin-top:14px;border:1px solid #aaa;padding:12px;border-radius:8px}
+}
+</style>
+</head>
+<body>
+<header><div class="brand">Shree Radha Ratnam Jewellers</div><div class="sub">GOLD • SILVER • RATE CALCULATOR</div></header>
+<main>
+  <section class="print-head" id="printHead" style="display:none">
+    <h2 id="printShopName">Shree Radha Ratnam Jewellers</h2>
+    <p id="printOwner"></p><p id="printContact"></p><p id="printAddress"></p>
+    <p><b>Estimate / Bill</b> &nbsp; Date: <span id="printDate"></span></p>
+  </section>
+  <section class="panel profile-edit" style="margin-bottom:14px">
+    <label>🏪 Shop Details (Print पर भी यही जानकारी आएगी)</label>
+    <div style="display:grid;gap:9px">
+      <input id="shopName" type="text" value="Shree Radha Ratnam Jewellers" placeholder="Shop Name" style="font-size:16px">
+      <input id="ownerName" type="text" placeholder="Your Name / मालिक का नाम" style="font-size:16px">
+      <input id="contactNo" type="tel" placeholder="Contact Number" style="font-size:16px">
+      <input id="shopAddress" type="text" placeholder="Shop Address" style="font-size:16px">
+    </div>
+    <div class="hint">यह जानकारी अपने आप सेव होगी और प्रिंट/PDF में दिखाई देगी।</div>
+  </section>
+  <div class="toprow">
+    <div class="modes" style="flex:1;margin:0">
+      <button class="mode active" data-mode="Retail">✓ Retail</button>
+      <button class="mode" data-mode="B2B">B2B</button>
+      <button class="mode" data-mode="Labour">Labour</button>
+    </div>
+    <button class="new" id="newBtn">＋ New</button>
+  </div>
+
+  <section class="final">
+    <span class="pill" id="gstStatus">बिना GST</span>
+    <small>कुल रकम (Final Amount)</small>
+    <div class="amt" id="finalAmount">₹0</div>
+  </section>
+
+  <section class="grid">
+    <div class="panel rate">
+      <label>🟢 भाव (Rate)</label>
+      <div class="rateflex"><input id="baseRate" type="number" inputmode="decimal" placeholder="24K भाव / 10 ग्राम" min="0" step="0.01"><button class="refresh" id="refreshBtn" title="Recalculate">↻</button></div>
+      <select class="source" id="rateSource" style="font-size:14px;padding:10px"><option>RTGS (9999) / Bank UPI</option><option>IBJA Rate</option><option>Manual Rate</option></select>
+      <div class="hint">24K का भाव प्रति 10 ग्राम डालें</div>
+    </div>
+    <div class="panel purity">
+      <label>🔵 क्वालिटी (Purity)</label>
+      <select id="karat"><option value="9">9K — 37.50%</option><option value="14">14K — 58.33%</option><option value="16">16K — 66.67%</option><option value="18" selected>18K — 75%</option><option value="19">19K — 79.17%</option><option value="22">22K — 91.67%</option></select>
+      <div class="hint">कैरेट बदलने पर प्रति ग्राम भाव बदलेगा</div>
+    </div>
+    <div class="panel weight">
+      <label>🟠 वजन ग्राम (Weight)</label>
+      <input id="weight" type="number" inputmode="decimal" placeholder="0.000" min="0" step="0.001">
+      <div class="hint">वजन ग्राम में</div>
+    </div>
+    <div class="panel making">
+      <label>🟣 मेकिंग % (Making)</label>
+      <input id="makingPct" type="number" inputmode="decimal" value="12" min="0" step="0.1">
+      <div class="hint">मेकिंग चार्ज प्रतिशत</div>
+    </div>
+  </section>
+
+  <section class="breakgrid">
+    <div class="metric"><small>Rate / Gram</small><strong id="rateGram">₹0.00</strong></div>
+    <div class="metric"><small>Amount</small><strong id="amount">₹0.00</strong></div>
+    <div class="metric"><small>Making</small><strong id="makingAmount">₹0.00</strong></div>
+    <div class="metric"><small>GST</small><strong id="gstAmount">₹0.00</strong></div>
+  </section>
+
+  <section class="controls">
+    <label class="toggle"> <span>▦ 3% GST</span><input id="gstToggle" type="checkbox"></label>
+    <button class="breakbtn" id="breakBtn">View Breakdown <span>⌄</span></button>
+  </section>
+  <section class="details" id="details">
+    <div class="detailrow"><span>24K Rate (10g)</span><b id="dBase">₹0</b></div>
+    <div class="detailrow"><span>Purity</span><b id="dPurity">18K / 75%</b></div>
+    <div class="detailrow"><span>Selected Karat Rate / Gram</span><b id="dRate">₹0</b></div>
+    <div class="detailrow"><span>Weight</span><b id="dWeight">0.000 g</b></div>
+    <div class="detailrow"><span>Gold Amount</span><b id="dAmount">₹0</b></div>
+    <div class="detailrow"><span>Making Charge</span><b id="dMaking">₹0</b></div>
+    <div class="detailrow"><span>GST (3%)</span><b id="dGst">₹0</b></div>
+    <div class="detailrow"><span>Final Amount</span><b id="dFinal">₹0</b></div>
+  </section>
+  <div class="actions"><button class="reset" id="resetBtn">⟳ Reset</button><button class="print" id="printBtn">Print / Save PDF</button></div>
+  <section class="print-summary" style="display:none">
+    <h3>Calculation Details</h3>
+    <p>Rate / Gram: <b id="pRate"></b> &nbsp; | &nbsp; Purity: <b id="pPurity"></b></p>
+    <p>Weight: <b id="pWeight"></b> &nbsp; | &nbsp; Gold Amount: <b id="pGold"></b></p>
+    <p>Making: <b id="pMaking"></b> &nbsp; | &nbsp; GST: <b id="pGst"></b></p>
+    <h3 id="pTotal"></h3>
+  </section>
+  <div class="note">भाव मैन्युअल रूप से अपडेट करें • कैलकुलेशन आपके डिवाइस पर होता है</div>
+</main>
+<footer><span><b>⌂</b>Home</span><span><b>▧</b>Gallery</span><span><b>☎</b>Contact</span><span><b>▣</b>HisaabWala</span><span><b>•••</b>More</span></footer>
+<script>
+const $=id=>document.getElementById(id);
+const fmt=n=>new Intl.NumberFormat('en-IN',{style:'currency',currency:'INR',maximumFractionDigits:2}).format(Number.isFinite(n)?n:0);
+const num=id=>Math.max(0,Number($(id).value)||0);
+let mode='Retail';
+function syncPrintProfile(){
+ const fields={shopName:'printShopName',ownerName:'printOwner',contactNo:'printContact',shopAddress:'printAddress'};
+ Object.entries(fields).forEach(([input,out])=>$(out).textContent=$(input).value.trim());
+ $('printDate').textContent=new Date().toLocaleDateString('en-IN');
+}
+['shopName','ownerName','contactNo','shopAddress'].forEach(id=>{
+ $(id).addEventListener('input',()=>{syncPrintProfile();try{localStorage.setItem('rrprofile',JSON.stringify({shopName:$('shopName').value,ownerName:$('ownerName').value,contactNo:$('contactNo').value,shopAddress:$('shopAddress').value}));}catch(e){}});
+});
+function calc(){
+ const base=num('baseRate'), k=num('karat'), w=num('weight'), pct=num('makingPct');
+ const purity=k/24, rate=base*purity/10, gold=rate*w, making=gold*pct/100;
+ const taxable=gold+making, gst=$('gstToggle').checked?taxable*.03:0, total=taxable+gst;
+ const purityPct=purity*100;
+ $('rateGram').textContent=fmt(rate);$('amount').textContent=fmt(gold);$('makingAmount').textContent=fmt(making);$('gstAmount').textContent=fmt(gst);
+ $('finalAmount').textContent=fmt(total);$('gstStatus').textContent=$('gstToggle').checked?'3% GST शामिल':'बिना GST';
+ $('dBase').textContent=fmt(base);$('dPurity').textContent=k+'K / '+purityPct.toFixed(2)+'%';$('dRate').textContent=fmt(rate);
+ $('dWeight').textContent=w.toFixed(3)+' g';$('dAmount').textContent=fmt(gold);$('dMaking').textContent=fmt(making);$('dGst').textContent=fmt(gst);$('dFinal').textContent=fmt(total);
+ $('pRate').textContent=fmt(rate);$('pPurity').textContent=k+'K';$('pWeight').textContent=w.toFixed(3)+' g';$('pGold').textContent=fmt(gold);$('pMaking').textContent=fmt(making);$('pGst').textContent=fmt(gst);$('pTotal').textContent='Final Amount: '+fmt(total);
+ try{localStorage.setItem('rrcalc',JSON.stringify({baseRate:$('baseRate').value,karat:$('karat').value,weight:$('weight').value,makingPct:$('makingPct').value,gst:$('gstToggle').checked,source:$('rateSource').value,mode}));}catch(e){}
+}
+['baseRate','karat','weight','makingPct','gstToggle','rateSource'].forEach(id=>$(id).addEventListener('input',calc));
+$('refreshBtn').addEventListener('click',calc);
+$('breakBtn').addEventListener('click',()=>{$('details').classList.toggle('show');$('breakBtn').innerHTML=$('details').classList.contains('show')?'Hide Breakdown ⌃':'View Breakdown ⌄'});
+function clearCalc(){ $('baseRate').value='';$('weight').value='';$('makingPct').value=mode==='Labour'?'0':'12';$('gstToggle').checked=false;$('karat').value='18';calc();}
+$('resetBtn').addEventListener('click',clearCalc);$('newBtn').addEventListener('click',clearCalc);$('printBtn').addEventListener('click',()=>{syncPrintProfile();window.print();});
+document.querySelectorAll('.mode').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.mode').forEach(x=>x.classList.remove('active'));b.classList.add('active');mode=b.dataset.mode;if(mode==='Labour')$('makingPct').value='0';calc();}));
+try{const saved=JSON.parse(localStorage.getItem('rrcalc')||'null');if(saved){$('baseRate').value=saved.baseRate||'';$('karat').value=saved.karat||'18';$('weight').value=saved.weight||'';$('makingPct').value=saved.makingPct??12;$('gstToggle').checked=!!saved.gst;$('rateSource').value=saved.source||$('rateSource').value;mode=saved.mode||'Retail';document.querySelectorAll('.mode').forEach(b=>b.classList.toggle('active',b.dataset.mode===mode));}}catch(e){}
+try{const profile=JSON.parse(localStorage.getItem('rrprofile')||'null');if(profile){$('shopName').value=profile.shopName||$('shopName').value;$('ownerName').value=profile.ownerName||'';$('contactNo').value=profile.contactNo||'';$('shopAddress').value=profile.shopAddress||'';}}catch(e){}
+syncPrintProfile();calc();
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body></html>
